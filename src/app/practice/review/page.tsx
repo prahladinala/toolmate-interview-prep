@@ -18,6 +18,29 @@ export function ReviewCard({
 }) {
   const [isRevealed, setIsRevealed] = useState(false)
 
+  // Keyboard shortcuts: Space/Enter reveals answer, 1/2/3/4 rates recall
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      const target = e.target as HTMLElement | null
+      if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return
+
+      if (!isRevealed && (e.code === "Space" || e.key === "Enter")) {
+        e.preventDefault()
+        setIsRevealed(true)
+        return
+      }
+      if (isRevealed) {
+        if (e.key === "1") { e.preventDefault(); onRate(0); }
+        else if (e.key === "2") { e.preventDefault(); onRate(3); }
+        else if (e.key === "3") { e.preventDefault(); onRate(4); }
+        else if (e.key === "4") { e.preventDefault(); onRate(5); }
+      }
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [isRevealed, onRate])
+
   return (
     <RetroCard className="w-full max-w-xl mx-auto space-y-6">
       <RetroCardHeader>
@@ -75,34 +98,41 @@ export function ReviewCard({
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <button
+                  type="button"
                   onClick={() => onRate(0)}
-                  className="p-3 bg-red-100 hover:bg-red-200 border-2 border-border rounded-xl text-xs font-black text-red-900 transition-all retro-shadow-sm"
+                  className="p-3 bg-red-100 hover:bg-red-200 dark:bg-red-950/60 dark:hover:bg-red-900/70 border-2 border-border rounded-xl text-xs font-black text-red-900 dark:text-red-200 transition-all retro-shadow-sm cursor-pointer"
                 >
-                  Forgot (Again)
+                  Forgot (1)
                   <span className="block text-[10px] font-normal mt-0.5">1 day</span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => onRate(3)}
-                  className="p-3 bg-amber-100 hover:bg-amber-200 border-2 border-border rounded-xl text-xs font-black text-amber-900 transition-all retro-shadow-sm"
+                  className="p-3 bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 dark:hover:bg-amber-900/70 border-2 border-border rounded-xl text-xs font-black text-amber-900 dark:text-amber-200 transition-all retro-shadow-sm cursor-pointer"
                 >
-                  Hard
+                  Hard (2)
                   <span className="block text-[10px] font-normal mt-0.5">Difficult</span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => onRate(4)}
-                  className="p-3 bg-blue-100 hover:bg-blue-200 border-2 border-border rounded-xl text-xs font-black text-blue-900 transition-all retro-shadow-sm"
+                  className="p-3 bg-blue-100 hover:bg-blue-200 dark:bg-blue-950/60 dark:hover:bg-blue-900/70 border-2 border-border rounded-xl text-xs font-black text-blue-900 dark:text-blue-200 transition-all retro-shadow-sm cursor-pointer"
                 >
-                  Good
+                  Good (3)
                   <span className="block text-[10px] font-normal mt-0.5">Optimal</span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => onRate(5)}
-                  className="p-3 bg-green-100 hover:bg-green-200 border-2 border-border rounded-xl text-xs font-black text-green-900 transition-all retro-shadow-sm"
+                  className="p-3 bg-green-100 hover:bg-green-200 dark:bg-green-950/60 dark:hover:bg-green-900/70 border-2 border-border rounded-xl text-xs font-black text-green-900 dark:text-green-200 transition-all retro-shadow-sm cursor-pointer"
                 >
-                  Easy
+                  Easy (4)
                   <span className="block text-[10px] font-normal mt-0.5">Accelerate</span>
                 </button>
               </div>
+              <p className="hidden sm:block text-center text-[11px] text-muted-foreground pt-1">
+                Tip: Press <kbd className="px-1 py-0.5 rounded border border-border bg-muted font-mono">1</kbd>–<kbd className="px-1 py-0.5 rounded border border-border bg-muted font-mono">4</kbd> to rate quickly
+              </p>
             </div>
           </div>
         )}
@@ -121,7 +151,7 @@ export default function SpacedReviewPage() {
   }, [])
 
   if (!mounted) {
-    return <div className="container mx-auto p-8 animate-pulse">Loading Spaced Review...</div>
+    return <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 animate-pulse">Loading Spaced Review...</div>
   }
 
   const todayStr = new Date().toISOString().split("T")[0]
@@ -139,7 +169,7 @@ export default function SpacedReviewPage() {
   }
 
   return (
-    <div className="container mx-auto p-4 md:p-8 max-w-3xl space-y-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 space-y-8">
       <div className="space-y-2 text-center md:text-left">
         <RetroBadge variant="secondary" className="text-xs px-3 py-1">
           SuperMemo SM-2 Engine

@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import { TopicContent } from "@/types/content"
 import { useUserStore, MasteryLevel } from "@/store/useUserStore"
 import { AiExplanationModal } from "./AiExplanationModal"
@@ -36,15 +36,20 @@ export function TopicToolbar({
     reviewQueue,
   } = useUserStore()
 
+  const [mounted, setMounted] = useState(false)
   const [aiExplainOpen, setAiExplainOpen] = useState(false)
   const [aiEvalOpen, setAiEvalOpen] = useState(false)
   const [notesOpen, setNotesOpen] = useState(false)
   const [reviewScheduled, setReviewScheduled] = useState(false)
 
-  const bookmarked = isBookmarked(topic.id)
-  const hasNote = !!notes[topic.id]?.text
-  const currentMastery = mastery[topic.id]?.level || "learning"
-  const inReviewQueue = !!reviewQueue[topic.id]
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  const bookmarked = mounted && isBookmarked(topic.id)
+  const hasNote = mounted && !!notes[topic.id]?.text
+  const currentMastery = mounted ? (mastery[topic.id]?.level || "learning") : "learning"
+  const inReviewQueue = mounted && !!reviewQueue[topic.id]
 
   const handleToggleBookmark = () => {
     toggleBookmark(topic.id, techId, topic.title)

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getTechStackMeta, getTopicContent } from "@/lib/content";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
@@ -7,7 +8,7 @@ import { CompleteTopicButton } from "@/components/learn/CompleteTopicButton";
 import { FlashCard } from "@/components/learn/FlashCard";
 import { CodeProblems } from "@/components/learn/CodeProblems";
 import { TopicToolbar } from "@/components/learn/TopicToolbar";
-import { HelpCircle, BookOpen, Briefcase, Lightbulb, Code2, Network, Table, Terminal } from "lucide-react";
+import { HelpCircle, BookOpen, Briefcase, Lightbulb, Code2, Network, Table, Terminal, ChevronLeft, FileText } from "lucide-react";
 
 // Dynamic imports to code-split Sandpack, Monaco, and Mermaid
 const CodePlayground = dynamic(
@@ -123,10 +124,14 @@ export default async function TopicPage({
     ]
   };
 
-  // Find next topic ID
+  // Find previous & next topic IDs
+  let prevTopic: { id: string; title: string } | undefined;
   let nextTopicId: string | undefined;
   const allTopics = techStack.categories.flatMap((cat) => cat.topics);
   const currentIndex = allTopics.findIndex((t) => t.id === topic);
+  if (currentIndex > 0) {
+    prevTopic = { id: allTopics[currentIndex - 1].id, title: allTopics[currentIndex - 1].title };
+  }
   if (currentIndex !== -1 && currentIndex < allTopics.length - 1) {
     nextTopicId = allTopics[currentIndex + 1].id;
   }
@@ -143,16 +148,32 @@ export default async function TopicPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <div className="max-w-4xl mx-auto p-4 md:p-8 space-y-12 pb-32">
-        {/* Header */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 space-y-8 pb-20">
+        {/* Header & Breadcrumb Navigation */}
       <header className="space-y-4">
-        <div className="flex items-center gap-2">
-          <RetroBadge variant="outline" className="text-muted-foreground bg-muted">
-            {techStack.title}
-          </RetroBadge>
-          <span className="text-muted-foreground">/</span>
-          <RetroBadge variant="secondary">{topicContent.difficulty}</RetroBadge>
-        </div>
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+          <div className="flex items-center gap-2">
+            <Link href="/#explore" className="text-muted-foreground hover:text-foreground transition-colors">
+              All Topics
+            </Link>
+            <span className="text-muted-foreground">/</span>
+            <Link href={`/learn/${tech}`}>
+              <RetroBadge variant="outline" className="text-muted-foreground bg-muted hover:text-foreground">
+                {techStack.title}
+              </RetroBadge>
+            </Link>
+            <span className="text-muted-foreground">/</span>
+            <RetroBadge variant="secondary">{topicContent.difficulty}</RetroBadge>
+          </div>
+
+          <Link
+            href={`/learn/${tech}/cheatsheet`}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>Quick Cheat Sheet</span>
+          </Link>
+        </nav>
         <h1 className="text-4xl md:text-5xl font-black">{topicContent.title}</h1>
       </header>
 
@@ -160,19 +181,19 @@ export default async function TopicPage({
       <TopicToolbar topic={topicContent} techId={tech} />
 
       {/* Definition & Explanation */}
-      <section className="space-y-8">
-        <div className="p-6 bg-card border-2 border-border retro-shadow-sm rounded-xl">
-          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-            <BookOpen className="text-primary" /> Definition
+      <section className="space-y-6">
+        <div className="p-5 sm:p-6 bg-card border-2 border-border retro-shadow-sm rounded-2xl">
+          <h2 className="text-xl sm:text-2xl font-bold mb-3 flex items-center gap-2">
+            <BookOpen className="text-primary w-5 h-5" /> Definition
           </h2>
-          <p className="text-lg leading-relaxed">{topicContent.definition}</p>
+          <p className="text-base sm:text-lg leading-relaxed">{topicContent.definition}</p>
         </div>
 
-        <div className="p-6 bg-accent/20 border-2 border-accent retro-shadow-sm rounded-xl">
-          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-            <Lightbulb className="text-accent-foreground" /> Explain Like I'm New
+        <div className="p-5 sm:p-6 bg-accent/20 [[data-ui-theme=minimal]_&]:bg-accent/50 border-2 border-accent retro-shadow-sm rounded-2xl">
+          <h2 className="text-xl sm:text-2xl font-bold mb-3 flex items-center gap-2">
+            <Lightbulb className="text-accent-foreground w-5 h-5" /> Explain Like I&apos;m New
           </h2>
-          <p className="text-lg leading-relaxed font-medium text-muted-foreground">
+          <p className="text-base sm:text-lg leading-relaxed font-medium [[data-ui-theme=minimal]_&]:font-normal text-muted-foreground [[data-ui-theme=minimal]_&]:text-foreground/85">
             {topicContent.simpleExplanation}
           </p>
         </div>
@@ -180,24 +201,24 @@ export default async function TopicPage({
 
       {/* Real World & Use Cases */}
       {(topicContent.realWorldExample || (topicContent.useCases && topicContent.useCases.length > 0)) && (
-        <section className="grid md:grid-cols-2 gap-8">
+        <section className="grid md:grid-cols-2 gap-6">
           {topicContent.realWorldExample && (
-            <div>
-              <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                <Briefcase className="text-secondary" /> Real World Example
+            <div className="p-5 sm:p-6 bg-card border-2 border-border retro-shadow-sm rounded-2xl">
+              <h2 className="text-lg sm:text-xl font-bold mb-3 flex items-center gap-2">
+                <Briefcase className="text-primary w-5 h-5" /> Real World Example
               </h2>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                 {topicContent.realWorldExample}
               </p>
             </div>
           )}
           {topicContent.useCases && topicContent.useCases.length > 0 && (
-            <div>
-              <h2 className="text-xl font-bold mb-4">Common Use Cases</h2>
-              <ul className="space-y-2">
+            <div className="p-5 sm:p-6 bg-card border-2 border-border retro-shadow-sm rounded-2xl">
+              <h2 className="text-lg sm:text-xl font-bold mb-3">Common Use Cases</h2>
+              <ul className="space-y-2 text-sm sm:text-base">
                 {topicContent.useCases.map((useCase, i) => (
                   <li key={i} className="flex items-start gap-2 text-muted-foreground">
-                    <span className="text-primary font-bold mt-1">•</span>
+                    <span className="text-primary font-bold mt-0.5">•</span>
                     <span>{useCase}</span>
                   </li>
                 ))}
@@ -328,7 +349,18 @@ export default async function TopicPage({
       )}
 
       {/* Action Footer */}
-      <div className="pt-12 flex justify-center">
+      <div className="pt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/60">
+        {prevTopic ? (
+          <Link
+            href={`/learn/${tech}/${prevTopic.id}`}
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <ChevronLeft className="w-4 h-4" />
+            <span>Previous: {prevTopic.title}</span>
+          </Link>
+        ) : (
+          <span />
+        )}
         <CompleteTopicButton 
           topicId={topic} 
           techId={tech} 

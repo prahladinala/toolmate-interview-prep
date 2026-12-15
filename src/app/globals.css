@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--app-font-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--app-font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,6 +49,7 @@
 }
 
 :root {
+  --app-font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --background: #fdf8ee;
   --foreground: #111111;
   --card: #ffffff;
@@ -117,12 +118,165 @@
   --sidebar-ring: #fdf8ee;
 }
 
+/* ============================================================
+   CLEAN MINIMAL THEME (Matches https://resume.toolmate.co.in/)
+   ============================================================ */
+html[data-ui-theme="minimal"] {
+  --app-font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #9333ea;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+  --accent: #f3e8ff;
+  --accent-foreground: #6b21a8;
+  --destructive: #ef4444;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #a855f7;
+  --chart-1: #9333ea;
+  --chart-2: #a855f7;
+  --chart-3: #10b981;
+  --chart-4: #3b82f6;
+  --chart-5: #64748b;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #9333ea;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f3e8ff;
+  --sidebar-accent-foreground: #6b21a8;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #a855f7;
+}
+
+html[data-ui-theme="minimal"].dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #111113;
+  --card-foreground: #fafafa;
+  --popover: #111113;
+  --popover-foreground: #fafafa;
+  --primary: #a855f7;
+  --primary-foreground: #ffffff;
+  --secondary: #18181b;
+  --secondary-foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: rgba(168, 85, 247, 0.14);
+  --accent-foreground: #d8b4fe;
+  --destructive: #ef4444;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #a855f7;
+  --chart-1: #a855f7;
+  --chart-2: #c084fc;
+  --chart-3: #10b981;
+  --chart-4: #38bdf8;
+  --chart-5: #a1a1aa;
+  --sidebar: #09090b;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #a855f7;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(168, 85, 247, 0.14);
+  --sidebar-accent-foreground: #d8b4fe;
+  --sidebar-border: #27272a;
+  --sidebar-ring: #a855f7;
+}
+
 @utility retro-shadow {
   box-shadow: 4px 4px 0px 0px var(--color-foreground);
 }
 
 @utility retro-shadow-sm {
   box-shadow: 2px 2px 0px 0px var(--color-foreground);
+}
+
+@utility retro-shadow-lg {
+  box-shadow: 6px 6px 0px 0px var(--color-foreground);
+}
+
+@media screen {
+  html[data-ui-theme="minimal"] .retro-shadow {
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+  }
+  html[data-ui-theme="minimal"].dark .retro-shadow {
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.45);
+  }
+  html[data-ui-theme="minimal"] .retro-shadow-sm {
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+  }
+  html[data-ui-theme="minimal"].dark .retro-shadow-sm {
+    box-shadow: none;
+  }
+  html[data-ui-theme="minimal"] .retro-shadow-lg {
+    box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.06), 0 4px 10px -6px rgb(0 0 0 / 0.04);
+  }
+  html[data-ui-theme="minimal"].dark .retro-shadow-lg {
+    box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.5);
+  }
+
+  /* Refine thick brutalist borders to clean 1px hairlines in Minimal mode */
+  html[data-ui-theme="minimal"] .border-2,
+  html[data-ui-theme="minimal"] .border-4 {
+    border-width: 1px;
+  }
+  html[data-ui-theme="minimal"] .border-y-4 {
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+  }
+  html[data-ui-theme="minimal"] .border-t-4,
+  html[data-ui-theme="minimal"] .border-t-2 {
+    border-top-width: 1px;
+  }
+  html[data-ui-theme="minimal"] .border-b-2 {
+    border-bottom-width: 1px;
+  }
+  html[data-ui-theme="minimal"] .border-r-2 {
+    border-right-width: 1px;
+  }
+  html[data-ui-theme="minimal"] .border-l-2 {
+    border-left-width: 1px;
+  }
+  html[data-ui-theme="minimal"] .border-black {
+    border-color: var(--border);
+  }
+  html[data-ui-theme="minimal"] .divide-y-2 > :not(:last-child) {
+    border-bottom-width: 1px;
+  }
+
+  /* Straighten rotated retro stickers/elements in Minimal mode */
+  html[data-ui-theme="minimal"] .retro-tilt {
+    transform: none !important;
+  }
+
+  /* Refined editorial typography weights in Minimal mode */
+  html[data-ui-theme="minimal"] .font-black {
+    font-weight: 700;
+  }
+  html[data-ui-theme="minimal"] h1.font-black {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  html[data-ui-theme="minimal"] h2,
+  html[data-ui-theme="minimal"] h3 {
+    letter-spacing: -0.02em;
+  }
+
+  /* Show/hide theme-specific decorative elements */
+  html[data-ui-theme="retro"] .minimal-only {
+    display: none;
+  }
+  html[data-ui-theme="minimal"] .retro-only {
+    display: none;
+  }
 }
 
 @layer base {
@@ -133,6 +287,19 @@
     @apply bg-background text-foreground;
   }
   html {
-    @apply font-sans;
+    @apply font-sans scroll-smooth;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

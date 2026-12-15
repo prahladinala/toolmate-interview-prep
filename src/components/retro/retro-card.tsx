@@ -8,7 +8,7 @@ const RetroCard = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-xl border-2 border-border bg-card text-card-foreground retro-shadow",
+      "rounded-xl border-2 border-border bg-card text-card-foreground retro-shadow [[data-ui-theme=minimal]_&]:rounded-2xl [[data-ui-theme=minimal]_&]:border [[data-ui-theme=minimal]_&]:hover:border-primary/40 [[data-ui-theme=minimal]_&]:transition-colors",
       className
     )}
     {...props}

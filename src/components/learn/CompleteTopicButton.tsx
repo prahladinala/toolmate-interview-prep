@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useState, useRef, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { useUserStore } from "@/store/useUserStore"
 import { RetroButton } from "@/components/retro/retro-button"
@@ -17,9 +17,18 @@ export function CompleteTopicButton({
 }) {
   const { completedTopics, completeTopic } = useUserStore()
   const router = useRouter()
+  const [mounted, setMounted] = useState(false)
   const [showCelebration, setShowCelebration] = useState(false)
+  const navTimerRef = useRef<NodeJS.Timeout | null>(null)
   
-  const isCompleted = completedTopics.includes(topicId)
+  const isCompleted = mounted && completedTopics.includes(topicId)
+
+  useEffect(() => {
+    setMounted(true)
+    return () => {
+      if (navTimerRef.current) clearTimeout(navTimerRef.current)
+    }
+  }, [])
 
   const handleComplete = () => {
     if (!isCompleted) {
@@ -27,7 +36,7 @@ export function CompleteTopicButton({
       setShowCelebration(true)
       
       // Auto dismiss celebration and nav
-      setTimeout(() => {
+      navTimerRef.current = setTimeout(() => {
         setShowCelebration(false)
         if (nextTopicId) {
           router.push(`/learn/${techId}/${nextTopicId}`)

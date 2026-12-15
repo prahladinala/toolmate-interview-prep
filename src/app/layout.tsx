@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { UiThemeProvider } from "@/components/theme/UiThemeProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -57,17 +64,22 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased selection:bg-primary selection:text-primary-foreground`}
+      data-ui-theme="minimal"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${inter.variable} ${geistMono.variable} h-full antialiased selection:bg-primary selection:text-primary-foreground`}
     >
-      <head>
+      <body className="min-h-full flex flex-col bg-background text-foreground antialiased" suppressHydrationWarning>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
-      </head>
-      <body className="min-h-full flex flex-col bg-background" suppressHydrationWarning>
-        <Navbar />
-        {children}
+        <UiThemeProvider>
+          <Navbar />
+          <div className="flex-1 flex flex-col">{children}</div>
+          <Footer />
+        </UiThemeProvider>
       </body>
     </html>
   );

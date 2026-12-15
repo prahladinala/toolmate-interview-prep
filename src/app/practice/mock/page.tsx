@@ -137,7 +137,7 @@ export default function MockInterviewRoomPage() {
   }
 
   if (!mounted) {
-    return <div className="container mx-auto p-8 animate-pulse">Loading Mock Interview Room...</div>
+    return <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 animate-pulse">Loading Mock Interview Room...</div>
   }
 
   const formatTime = (secs: number) => {
@@ -147,7 +147,7 @@ export default function MockInterviewRoomPage() {
   }
 
   return (
-    <div className="container mx-auto p-4 md:p-8 max-w-3xl space-y-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 space-y-8">
       {/* Setup screen */}
       {!inSession && (
         <div className="space-y-6">

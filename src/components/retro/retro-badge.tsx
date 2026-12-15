@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const retroBadgeVariants = cva(
-  "inline-flex items-center rounded-full border-2 border-border px-2.5 py-0.5 text-xs font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 retro-shadow-sm",
+  "inline-flex items-center rounded-full border-2 border-border px-2.5 py-0.5 text-xs font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 retro-shadow-sm [[data-ui-theme=minimal]_&]:border [[data-ui-theme=minimal]_&]:font-semibold [[data-ui-theme=minimal]_&]:shadow-none",
   {
     variants: {
       variant: {

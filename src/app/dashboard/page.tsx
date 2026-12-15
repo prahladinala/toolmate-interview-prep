@@ -52,7 +52,7 @@ export default function DashboardPage() {
 
   if (!mounted) {
     return (
-      <div className="container mx-auto p-8 animate-pulse font-bold text-muted-foreground">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 animate-pulse font-bold text-muted-foreground">
         Loading personalized learning analytics...
       </div>
     )
@@ -121,12 +121,12 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="container mx-auto p-4 md:p-8 space-y-8 max-w-6xl">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 space-y-8">
       {/* Title & Data Sovereignty Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-4xl md:text-5xl font-black">Personalized Dashboard</h1>
-          <p className="text-muted-foreground font-medium text-base mt-1">
+          <h1 className="text-3xl sm:text-4xl font-black tracking-tight">Personalized Dashboard</h1>
+          <p className="text-muted-foreground font-medium [[data-ui-theme=minimal]_&]:font-normal text-sm sm:text-base mt-1">
             Real activity metrics, mastery tracking, and spaced retention schedule.
           </p>
         </div>
@@ -152,60 +152,60 @@ export default function DashboardPage() {
       {/* Primary KPI Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         {/* Total XP */}
-        <RetroCard className="bg-yellow-50 dark:bg-yellow-950/20 border-yellow-500">
+        <RetroCard className="bg-yellow-50 dark:bg-yellow-950/20 border-yellow-500 [[data-ui-theme=minimal]_&]:bg-card [[data-ui-theme=minimal]_&]:border-border">
           <RetroCardHeader className="flex flex-row items-center justify-between pb-2">
-            <span className="text-xs font-black uppercase text-yellow-800 dark:text-yellow-400">Total XP</span>
+            <span className="text-xs font-black uppercase text-yellow-800 dark:text-yellow-400 [[data-ui-theme=minimal]_&]:text-muted-foreground">Total XP</span>
             <Star className="h-5 w-5 text-yellow-500 fill-yellow-500" />
           </RetroCardHeader>
           <RetroCardContent>
-            <div className="text-3xl md:text-4xl font-black text-yellow-950 dark:text-yellow-100">{xp}</div>
-            <div className="text-xs font-semibold text-yellow-700 dark:text-yellow-400 mt-1">
+            <div className="text-3xl md:text-4xl font-black text-yellow-950 dark:text-yellow-100 [[data-ui-theme=minimal]_&]:text-foreground">{xp}</div>
+            <div className="text-xs font-semibold text-yellow-700 dark:text-yellow-400 [[data-ui-theme=minimal]_&]:text-muted-foreground mt-1">
               Level {Math.floor(xp / 100) + 1} Candidate
             </div>
           </RetroCardContent>
         </RetroCard>
 
         {/* Day Streak */}
-        <RetroCard className="bg-orange-50 dark:bg-orange-950/20 border-orange-500">
+        <RetroCard className="bg-orange-50 dark:bg-orange-950/20 border-orange-500 [[data-ui-theme=minimal]_&]:bg-card [[data-ui-theme=minimal]_&]:border-border">
           <RetroCardHeader className="flex flex-row items-center justify-between pb-2">
-            <span className="text-xs font-black uppercase text-orange-800 dark:text-orange-400">Streak</span>
+            <span className="text-xs font-black uppercase text-orange-800 dark:text-orange-400 [[data-ui-theme=minimal]_&]:text-muted-foreground">Streak</span>
             <Flame className="h-5 w-5 text-orange-500 fill-orange-500" />
           </RetroCardHeader>
           <RetroCardContent>
-            <div className="text-3xl md:text-4xl font-black text-orange-950 dark:text-orange-100">{streak} Days</div>
-            <div className="text-xs font-semibold text-orange-700 dark:text-orange-400 mt-1">
+            <div className="text-3xl md:text-4xl font-black text-orange-950 dark:text-orange-100 [[data-ui-theme=minimal]_&]:text-foreground">{streak} Days</div>
+            <div className="text-xs font-semibold text-orange-700 dark:text-orange-400 [[data-ui-theme=minimal]_&]:text-muted-foreground mt-1">
               {streak > 0 ? "Habit active today" : "Start your streak today!"}
             </div>
           </RetroCardContent>
         </RetroCard>
 
         {/* Completed Topics */}
-        <RetroCard className="bg-green-50 dark:bg-green-950/20 border-green-500">
+        <RetroCard className="bg-green-50 dark:bg-green-950/20 border-green-500 [[data-ui-theme=minimal]_&]:bg-card [[data-ui-theme=minimal]_&]:border-border">
           <RetroCardHeader className="flex flex-row items-center justify-between pb-2">
-            <span className="text-xs font-black uppercase text-green-800 dark:text-green-400">Completed</span>
+            <span className="text-xs font-black uppercase text-green-800 dark:text-green-400 [[data-ui-theme=minimal]_&]:text-muted-foreground">Completed</span>
             <CheckCircle2 className="h-5 w-5 text-green-500" />
           </RetroCardHeader>
           <RetroCardContent>
-            <div className="text-3xl md:text-4xl font-black text-green-950 dark:text-green-100">
-              {completedTopics.length} <span className="text-lg font-bold">/ {totalCurriculumTopics}</span>
+            <div className="text-3xl md:text-4xl font-black text-green-950 dark:text-green-100 [[data-ui-theme=minimal]_&]:text-foreground">
+              {completedTopics.length} <span className="text-lg font-bold text-muted-foreground">/ {totalCurriculumTopics}</span>
             </div>
-            <div className="text-xs font-semibold text-green-700 dark:text-green-400 mt-1">
+            <div className="text-xs font-semibold text-green-700 dark:text-green-400 [[data-ui-theme=minimal]_&]:text-muted-foreground mt-1">
               {completionPercentage}% of platform
             </div>
           </RetroCardContent>
         </RetroCard>
 
         {/* Spaced Review Due */}
-        <RetroCard className="bg-purple-50 dark:bg-purple-950/20 border-purple-500">
+        <RetroCard className="bg-purple-50 dark:bg-purple-950/20 border-purple-500 [[data-ui-theme=minimal]_&]:bg-card [[data-ui-theme=minimal]_&]:border-border">
           <RetroCardHeader className="flex flex-row items-center justify-between pb-2">
-            <span className="text-xs font-black uppercase text-purple-800 dark:text-purple-400">Due Today</span>
-            <Clock className="h-5 w-5 text-purple-500" />
+            <span className="text-xs font-black uppercase text-purple-800 dark:text-purple-400 [[data-ui-theme=minimal]_&]:text-muted-foreground">Due Today</span>
+            <Clock className="h-5 w-5 text-primary" />
           </RetroCardHeader>
           <RetroCardContent>
-            <div className="text-3xl md:text-4xl font-black text-purple-950 dark:text-purple-100">
-              {dueReviewsCount} <span className="text-lg font-bold">Topics</span>
+            <div className="text-3xl md:text-4xl font-black text-purple-950 dark:text-purple-100 [[data-ui-theme=minimal]_&]:text-foreground">
+              {dueReviewsCount} <span className="text-lg font-bold text-muted-foreground">Topics</span>
             </div>
-            <div className="text-xs font-semibold text-purple-700 dark:text-purple-400 mt-1">
+            <div className="text-xs font-semibold text-purple-700 dark:text-purple-400 [[data-ui-theme=minimal]_&]:text-primary mt-1">
               <Link href="/practice/review" className="underline font-bold">
                 Review queue ({Object.keys(reviewQueue || {}).length} tracked)
               </Link>
@@ -235,7 +235,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex border-b-2 border-border gap-2">
+      <div className="flex border-b-2 border-border gap-2 overflow-x-auto scrollbar-none">
         {[
           { id: "overview", label: "Overview & Activity" },
           { id: "bookmarks", label: `Saved Bookmarks (${bookmarks.length})` },
@@ -244,8 +244,9 @@ export default function DashboardPage() {
         ].map((tab) => (
           <button
             key={tab.id}
+            type="button"
             onClick={() => setActiveTab(tab.id as any)}
-            className={`px-4 py-2 font-bold text-sm border-b-4 transition-all -mb-[2px] ${
+            className={`px-4 py-2.5 font-bold text-sm border-b-2 transition-all whitespace-nowrap cursor-pointer ${
               activeTab === tab.id
                 ? "border-primary text-foreground font-black"
                 : "border-transparent text-muted-foreground hover:text-foreground"
@@ -267,7 +268,7 @@ export default function DashboardPage() {
               </RetroCardTitle>
             </RetroCardHeader>
             <RetroCardContent className="space-y-3">
-              <div className="grid grid-cols-7 sm:grid-cols-14 md:grid-cols-28 gap-1.5">
+              <div className="grid grid-cols-7 sm:grid-cols-14 lg:grid-cols-28 gap-1.5">
                 {days.map((day, idx) => {
                   let bg = "bg-muted/60"
                   if (day.completed >= 3) bg = "bg-green-600"

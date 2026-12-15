@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { getAllTechStacks } from "@/lib/content";
 import { RetroButton } from "@/components/retro/retro-button";
-import { RetroCard, RetroCardContent, RetroCardHeader, RetroCardTitle, RetroCardDescription } from "@/components/retro/retro-card";
+import { RetroCard, RetroCardContent, RetroCardHeader, RetroCardTitle } from "@/components/retro/retro-card";
 import { RetroBadge } from "@/components/retro/retro-badge";
+import { HomeDashboardStrip } from "@/components/home/HomeDashboardStrip";
+import { TechStackExplorer } from "@/components/home/TechStackExplorer";
+import { CheckCircle2, Sparkles, Award, Code2, BrainCircuit } from "lucide-react";
 
 export default async function Home() {
   const techStacks = await getAllTechStacks();
@@ -11,100 +14,202 @@ export default async function Home() {
     <div className="flex flex-col flex-1">
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="container mx-auto px-4 pt-20 pb-16 md:pt-32 md:pb-24">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-8 items-center">
-            <div className="flex flex-col justify-center space-y-8 text-center lg:text-left">
+        <section className="relative overflow-hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+          <div className="minimal-only absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[520px] bg-[#a855f7]/10 rounded-full blur-[120px] pointer-events-none" />
+          <div className="relative z-10 grid gap-10 lg:grid-cols-12 lg:gap-12 items-center">
+            <div className="lg:col-span-7 flex flex-col justify-center space-y-7 text-center lg:text-left">
               <div className="space-y-4">
-                <RetroBadge variant="accent" className="text-sm px-4 py-1.5 rotate-[-2deg] mb-4">
-                  🚀 Launch your career
+                <RetroBadge
+                  variant="accent"
+                  className="text-xs sm:text-sm px-3.5 py-1.5 retro-tilt rotate-[-2deg] inline-flex items-center gap-2 [[data-ui-theme=minimal]_&]:bg-card [[data-ui-theme=minimal]_&]:text-foreground [[data-ui-theme=minimal]_&]:border-border"
+                >
+                  <span className="minimal-only w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                  <span className="retro-only">🚀 Launch your career</span>
+                  <span className="minimal-only">100% Free • Local Privacy • Zero Login</span>
                 </RetroBadge>
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.1]">
-                  Master Technical <br />
-                  <span className="text-primary underline decoration-8 decoration-accent underline-offset-8">Interviews</span>
+                <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.08]">
+                  Master Technical{" "}
+                  <span className="text-primary underline decoration-8 decoration-accent underline-offset-8 [[data-ui-theme=minimal]_&]:no-underline">
+                    Interviews
+                  </span>{" "}
+                  <span className="minimal-only block text-foreground/90 font-semibold text-2xl sm:text-3xl md:text-4xl mt-2 tracking-tight">
+                    with structured depth &amp; live practice.
+                  </span>
                 </h1>
-                <p className="max-w-[600px] text-lg md:text-xl font-medium text-muted-foreground mx-auto lg:mx-0">
-                  Learn JavaScript, TypeScript, React, Next.js, and System Design through structured, gamified learning paths.
+                <p className="max-w-[580px] text-base md:text-lg font-medium text-muted-foreground mx-auto lg:mx-0 [[data-ui-theme=minimal]_&]:font-normal leading-relaxed">
+                  Learn JavaScript, TypeScript, React, Next.js, and System Design with interactive coding sandboxes, spaced repetition, and proctored certification exams.
                 </p>
               </div>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
                 <Link href="#explore">
-                  <RetroButton size="lg" className="w-full sm:w-auto text-lg px-8">
-                    Start Learning
+                  <RetroButton size="lg" className="w-full sm:w-auto px-7">
+                    Explore 1,600+ Topics
                   </RetroButton>
                 </Link>
-                <Link href="/dashboard">
-                  <RetroButton variant="secondary" size="lg" className="w-full sm:w-auto text-lg px-8">
-                    View Progress
+                <Link href="/practice/quiz">
+                  <RetroButton
+                    variant="secondary"
+                    size="lg"
+                    className="w-full sm:w-auto px-7 [[data-ui-theme=minimal]_&]:bg-transparent"
+                  >
+                    Take Certification Quiz
                   </RetroButton>
                 </Link>
               </div>
             </div>
-            {/* Hero Illustration Placeholder */}
-            <div className="mx-auto w-full max-w-[500px] aspect-square relative">
-              <div className="absolute inset-0 bg-secondary border-4 border-border retro-shadow rounded-2xl rotate-3"></div>
-              <div className="absolute inset-0 bg-card border-4 border-border retro-shadow rounded-2xl -rotate-3 flex flex-col items-center justify-center p-8 text-center">
-                <div className="text-8xl mb-6">🧑‍💻</div>
-                <div className="text-2xl font-bold mb-2">Daily Streak!</div>
-                <div className="text-primary font-black text-4xl">+100 XP</div>
+
+            {/* Hero Visual Card (Adapts cleanly between Minimal SaaS preview & Retro classic card) */}
+            <div className="lg:col-span-5 mx-auto w-full max-w-[440px]">
+              {/* Retro Classic Visual */}
+              <div className="retro-only w-full aspect-square relative">
+                <div className="absolute inset-0 bg-secondary border-4 border-border retro-shadow rounded-2xl rotate-3" />
+                <div className="absolute inset-0 bg-card border-4 border-border retro-shadow rounded-2xl -rotate-3 flex flex-col items-center justify-center p-8 text-center">
+                  <div className="text-7xl mb-5">🧑‍💻</div>
+                  <div className="text-2xl font-bold mb-2">Daily Streak!</div>
+                  <div className="text-primary font-black text-4xl">+100 XP</div>
+                </div>
+              </div>
+
+              {/* Clean Minimal SaaS Workspace Preview */}
+              <div className="minimal-only relative">
+                <div className="absolute -inset-4 bg-gradient-to-tr from-[#a855f7]/15 via-transparent to-emerald-500/10 rounded-3xl blur-2xl pointer-events-none" />
+                <div className="relative rounded-2xl border border-border bg-card p-6 shadow-sm space-y-5">
+                  <div className="flex items-center justify-between border-b border-border pb-3.5">
+                    <div className="flex items-center gap-2">
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                      <span className="text-xs font-bold text-foreground tracking-tight">
+                        Interview Prep Workspace
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-accent text-accent-foreground">
+                      Ready
+                    </span>
+                  </div>
+
+                  <div className="space-y-3">
+                    {[
+                      {
+                        icon: Award,
+                        title: "Certification Exam Engine",
+                        sub: "117Q Jutro, AWS, Meta & System Design",
+                        href: "/practice/quiz",
+                      },
+                      {
+                        icon: Code2,
+                        title: "In-Browser Test Runner",
+                        sub: "Run JS/TS solutions with instant assertions",
+                        href: "/practice/playground",
+                      },
+                      {
+                        icon: BrainCircuit,
+                        title: "On-Device Chrome AI Coach",
+                        sub: "Private local explanations & grading",
+                        href: "/practice/mock",
+                      },
+                      {
+                        icon: Sparkles,
+                        title: "SM-2 Spaced Repetition",
+                        sub: "Smart recall queue synced to your browser",
+                        href: "/practice/review",
+                      },
+                    ].map((row) => {
+                      const Icon = row.icon
+                      return (
+                        <Link
+                          key={row.title}
+                          href={row.href}
+                          className="flex items-center justify-between gap-3 p-3 rounded-xl border border-border/70 bg-muted/40 hover:bg-muted/80 hover:border-primary/40 transition-all group"
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <div className="p-2 rounded-lg bg-card border border-border shrink-0">
+                              <Icon className="w-4 h-4 text-primary" />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="text-xs font-bold text-foreground truncate">
+                                {row.title}
+                              </div>
+                              <div className="text-[11px] text-muted-foreground truncate">
+                                {row.sub}
+                              </div>
+                            </div>
+                          </div>
+                          <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                        </Link>
+                      )
+                    })}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         {/* Statistics Section */}
-        <section className="border-y-4 border-border bg-accent py-12">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <section className="border-y-4 border-border bg-accent py-10 [[data-ui-theme=minimal]_&]:bg-muted/50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
               {[
                 { label: "Curated Topics", value: "1,600+" },
-                { label: "Technologies", value: "17" },
+                { label: "Tech Stacks", value: "17" },
                 { label: "On-Device AI", value: "Gemini" },
                 { label: "Spaced Retention", value: "SM-2" },
               ].map((stat, i) => (
-                <div key={i} className="flex flex-col space-y-2">
-                  <span className="text-4xl md:text-5xl font-black">{stat.value}</span>
-                  <span className="font-bold text-lg">{stat.label}</span>
+                <div key={i} className="flex flex-col space-y-1">
+                  <span className="text-3xl md:text-4xl font-black text-foreground">{stat.value}</span>
+                  <span className="font-semibold text-sm md:text-base text-muted-foreground">{stat.label}</span>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
+        {/* Returning User Resume Strip */}
+        <HomeDashboardStrip />
+
         {/* Practice Modes Showcase */}
-        <section className="container mx-auto px-4 py-16">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-black tracking-tight">Focused Practice Modes</h2>
+              <p className="text-sm md:text-base text-muted-foreground mt-1">
+                Go beyond passive reading — test recall under real interview constraints.
+              </p>
+            </div>
+          </div>
+
           <div className="grid md:grid-cols-3 gap-6">
             <Link href="/practice/quiz" className="block group">
-              <RetroCard className="h-full group-hover:-translate-y-2 transition-transform">
+              <RetroCard className="h-full group-hover:-translate-y-2 [[data-ui-theme=minimal]_&]:group-hover:-translate-y-1 transition-transform">
                 <RetroCardHeader>
                   <RetroBadge variant="secondary" className="text-xs mb-2 w-fit">
-                    Interactive Mode
+                    Interactive &amp; Proctored
                   </RetroBadge>
-                  <RetroCardTitle className="text-2xl font-black">Technical Quiz</RetroCardTitle>
+                  <RetroCardTitle className="text-xl md:text-2xl font-black">Certification Quizzes</RetroCardTitle>
                 </RetroCardHeader>
                 <RetroCardContent>
-                  <p className="text-muted-foreground font-medium mb-4">
-                    Fast multiple-choice assessments with immediate feedback across all 17 technologies.
+                  <p className="text-sm text-muted-foreground font-medium [[data-ui-theme=minimal]_&]:font-normal mb-4 leading-relaxed">
+                    Practice Jutro (117Q), AWS, Meta Frontend, System Design &amp; topic quizzes with progress graphs.
                   </p>
-                  <span className="text-primary font-black text-sm flex items-center gap-1 group-hover:underline">
-                    Take a Quiz →
+                  <span className="text-primary font-bold text-sm flex items-center gap-1 group-hover:underline">
+                    Open Quiz Hub →
                   </span>
                 </RetroCardContent>
               </RetroCard>
             </Link>
 
             <Link href="/practice/review" className="block group">
-              <RetroCard className="h-full group-hover:-translate-y-2 transition-transform">
+              <RetroCard className="h-full group-hover:-translate-y-2 [[data-ui-theme=minimal]_&]:group-hover:-translate-y-1 transition-transform">
                 <RetroCardHeader>
                   <RetroBadge variant="default" className="text-xs mb-2 w-fit">
                     Memory Retention
                   </RetroBadge>
-                  <RetroCardTitle className="text-2xl font-black">Spaced Review (SM-2)</RetroCardTitle>
+                  <RetroCardTitle className="text-xl md:text-2xl font-black">Spaced Review (SM-2)</RetroCardTitle>
                 </RetroCardHeader>
                 <RetroCardContent>
-                  <p className="text-muted-foreground font-medium mb-4">
-                    Review topics right before you forget them using the scientifically proven SuperMemo algorithm.
+                  <p className="text-sm text-muted-foreground font-medium [[data-ui-theme=minimal]_&]:font-normal mb-4 leading-relaxed">
+                    Review concepts right before you forget them using fast keyboard shortcuts and SuperMemo scheduling.
                   </p>
-                  <span className="text-primary font-black text-sm flex items-center gap-1 group-hover:underline">
+                  <span className="text-primary font-bold text-sm flex items-center gap-1 group-hover:underline">
                     Open Review Queue →
                   </span>
                 </RetroCardContent>
@@ -112,87 +217,62 @@ export default async function Home() {
             </Link>
 
             <Link href="/practice/mock" className="block group">
-              <RetroCard className="h-full group-hover:-translate-y-2 transition-transform">
+              <RetroCard className="h-full group-hover:-translate-y-2 [[data-ui-theme=minimal]_&]:group-hover:-translate-y-1 transition-transform">
                 <RetroCardHeader>
                   <RetroBadge variant="accent" className="text-xs mb-2 w-fit">
                     Timed Screen
                   </RetroBadge>
-                  <RetroCardTitle className="text-2xl font-black">Mock Interview Room</RetroCardTitle>
+                  <RetroCardTitle className="text-xl md:text-2xl font-black">Mock Interview Room</RetroCardTitle>
                 </RetroCardHeader>
                 <RetroCardContent>
-                  <p className="text-muted-foreground font-medium mb-4">
+                  <p className="text-sm text-muted-foreground font-medium [[data-ui-theme=minimal]_&]:font-normal mb-4 leading-relaxed">
                     15-minute simulated technical interview with AI-powered candidate evaluation and scoring.
                   </p>
-                  <span className="text-primary font-black text-sm flex items-center gap-1 group-hover:underline">
+                  <span className="text-primary font-bold text-sm flex items-center gap-1 group-hover:underline">
                     Start Mock Screen →
                   </span>
                 </RetroCardContent>
               </RetroCard>
             </Link>
           </div>
+
+          {/* Secondary Tools Quick Bar */}
+          <div className="grid sm:grid-cols-2 gap-4">
+            <Link href="/practice/playground" className="block group">
+              <div className="p-5 rounded-2xl border-2 border-border bg-card hover:border-primary/50 retro-shadow-sm flex items-center justify-between gap-4 transition-all">
+                <div>
+                  <div className="text-sm font-bold text-foreground">Interactive Code Playground</div>
+                  <div className="text-xs text-muted-foreground mt-0.5">Run live JavaScript solutions &amp; automated test assertions</div>
+                </div>
+                <span className="text-primary font-bold text-sm shrink-0 group-hover:underline">Launch →</span>
+              </div>
+            </Link>
+            <Link href="/practice/whiteboard" className="block group">
+              <div className="p-5 rounded-2xl border-2 border-border bg-card hover:border-primary/50 retro-shadow-sm flex items-center justify-between gap-4 transition-all">
+                <div>
+                  <div className="text-sm font-bold text-foreground">System Design Whiteboard</div>
+                  <div className="text-xs text-muted-foreground mt-0.5">Sketch distributed systems with caches, queues &amp; databases</div>
+                </div>
+                <span className="text-primary font-bold text-sm shrink-0 group-hover:underline">Open Canvas →</span>
+              </div>
+            </Link>
+          </div>
         </section>
 
         {/* Tech Stack Grid */}
-        <section id="explore" className="container mx-auto px-4 py-16 space-y-12">
-          <div className="text-center space-y-4">
-            <h2 className="text-4xl md:text-5xl font-black">Choose Your Path</h2>
-            <p className="text-xl font-medium text-muted-foreground">From fundamentals to advanced architecture.</p>
-          </div>
-          
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {techStacks.map((stack) => {
-              const firstTopicId = stack.categories?.[0]?.topics?.[0]?.id;
-              const linkHref = firstTopicId ? `/learn/${stack.id}/${firstTopicId}` : `/learn/${stack.id}`;
-              return (
-              <Link key={stack.id} href={linkHref} className="block group">
-                <RetroCard className="h-full transition-transform group-hover:-translate-y-2 group-hover:-translate-x-2 group-active:translate-y-0 group-active:translate-x-0">
-                  <RetroCardHeader>
-                    <div className="w-12 h-12 rounded-lg border-2 border-border bg-primary/20 flex items-center justify-center text-2xl mb-4">
-                      {stack.icon === 'javascript' ? '💛' : stack.icon === 'react' ? '⚛️' : '💻'}
-                    </div>
-                    <RetroCardTitle>{stack.title}</RetroCardTitle>
-                    <RetroCardDescription>{stack.description}</RetroCardDescription>
-                  </RetroCardHeader>
-                  <RetroCardContent>
-                    <div className="flex items-center justify-between text-sm font-bold">
-                      <span>{stack.categories.reduce((acc, cat) => acc + cat.topics.length, 0)} Topics</span>
-                      <span className="text-primary group-hover:underline">Explore →</span>
-                    </div>
-                  </RetroCardContent>
-                </RetroCard>
-              </Link>
-              );
-            })}
-            
-            {/* Empty state if no other stacks are found */}
-            {techStacks.length === 1 && (
-               <Link href={`/learn/react`} className="block group">
-                 <RetroCard className="h-full bg-muted transition-transform group-hover:-translate-y-2 group-hover:-translate-x-2">
-                   <RetroCardHeader>
-                     <div className="w-12 h-12 rounded-lg border-2 border-border bg-blue-500/20 flex items-center justify-center text-2xl mb-4">
-                       ⚛️
-                     </div>
-                     <RetroCardTitle>React.js</RetroCardTitle>
-                     <RetroCardDescription>Component lifecycle, Hooks, Context, Performance.</RetroCardDescription>
-                   </RetroCardHeader>
-                   <RetroCardContent>
-                     <div className="flex items-center justify-between text-sm font-bold">
-                       <span>Coming Soon</span>
-                     </div>
-                   </RetroCardContent>
-                 </RetroCard>
-               </Link>
-            )}
+        <section id="explore" className="border-t border-border/60 bg-muted/20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-8">
+            <div className="space-y-2 text-center md:text-left">
+              <h2 className="text-3xl md:text-4xl font-black tracking-tight">Choose Your Path</h2>
+              <p className="text-base md:text-lg text-muted-foreground">
+                Structured curriculums from core language mechanics to senior system architecture.
+              </p>
+            </div>
+
+            <TechStackExplorer techStacks={techStacks} />
           </div>
         </section>
       </main>
-      
-      {/* Footer */}
-      <footer className="border-t-4 border-border bg-card py-8 mt-auto">
-        <div className="container mx-auto px-4 text-center font-bold">
-          <p>© {new Date().getFullYear()} Interview Preparation by ToolMate.</p>
-        </div>
-      </footer>
     </div>
   );
 }

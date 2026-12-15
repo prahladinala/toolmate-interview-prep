@@ -141,7 +141,7 @@ export default function QuizPracticePage() {
   }
 
   if (!mounted) {
-    return <div className="container mx-auto p-8 animate-pulse font-mono">Loading Assessment Hub...</div>
+    return <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 animate-pulse font-mono">Loading Assessment Hub...</div>
   }
 
   const techOptions = [
@@ -158,13 +158,13 @@ export default function QuizPracticePage() {
   const pastAttempts = [...quizAttempts].reverse()
 
   return (
-    <div className="container mx-auto p-4 md:p-8 max-w-4xl space-y-10">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 space-y-8">
       {/* Quiz Hub Setup */}
       {!inQuiz && (
         <div className="space-y-8">
           {/* Header */}
-          <div className="space-y-3 text-center md:text-left">
-            <div className="inline-flex items-center gap-2">
+          <div className="space-y-2.5 text-center md:text-left">
+            <div className="inline-flex flex-wrap items-center justify-center md:justify-start gap-2">
               <RetroBadge variant="accent" className="text-xs px-3 py-1 font-black">
                 Interactive Examination Center
               </RetroBadge>
@@ -172,30 +172,29 @@ export default function QuizPracticePage() {
                 Proctoring & Analytics Enabled
               </RetroBadge>
             </div>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tight">
-              Assessments & Quizzes
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">
+              Assessments &amp; Quizzes
             </h1>
-            <p className="text-muted-foreground font-medium text-lg max-w-2xl">
+            <p className="text-muted-foreground font-medium [[data-ui-theme=minimal]_&]:font-normal text-base md:text-lg max-w-2xl leading-relaxed">
               Sharpen your technical edge with timed quizzes, anti-cheat proctoring, authentic
               industry certification questions, and historical performance tracking.
             </p>
           </div>
 
           {/* FLAGSHIP FEATURED CARD: Jutro Certification Exam */}
-          <div className="relative overflow-hidden rounded-2xl border-4 border-black dark:border-white/20 bg-gradient-to-br from-amber-500/15 via-yellow-500/10 to-orange-500/15 p-6 md:p-8 retro-shadow-lg">
-            <div className="absolute top-3 right-3 md:top-4 md:right-4">
-              <span className="bg-amber-400 text-black font-black text-xs px-3 py-1 rounded-full border-2 border-black flex items-center gap-1.5 shadow-sm">
-                <Sparkles size={13} className="fill-black" /> OFFICIAL EXAM BANK
-              </span>
-            </div>
-
-            <div className="max-w-2xl space-y-4">
-              <div className="flex items-center gap-2">
-                <RetroBadge variant="secondary" className="font-black text-xs uppercase bg-black text-white dark:bg-white dark:text-black">
-                  Guidewire Certified
-                </RetroBadge>
-                <span className="text-xs font-mono font-bold text-muted-foreground flex items-center gap-1">
-                  <Clock size={12} /> 117 Questions • 70% Pass Mark
+          <div className="relative overflow-hidden rounded-2xl border-4 border-black dark:border-white/20 bg-gradient-to-br from-amber-500/15 via-yellow-500/10 to-orange-500/15 [[data-ui-theme=minimal]_&]:from-purple-500/10 [[data-ui-theme=minimal]_&]:via-card [[data-ui-theme=minimal]_&]:to-purple-500/5 [[data-ui-theme=minimal]_&]:border-border p-6 md:p-8 retro-shadow-lg">
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <RetroBadge variant="secondary" className="font-black text-xs uppercase bg-black text-white dark:bg-white dark:text-black [[data-ui-theme=minimal]_&]:bg-secondary [[data-ui-theme=minimal]_&]:text-secondary-foreground">
+                    Guidewire Certified
+                  </RetroBadge>
+                  <span className="text-xs font-mono font-bold text-muted-foreground flex items-center gap-1">
+                    <Clock size={12} /> 117 Questions • 70% Pass Mark
+                  </span>
+                </div>
+                <span className="bg-amber-400 text-black font-black text-xs px-3 py-1 rounded-full border-2 border-black [[data-ui-theme=minimal]_&]:bg-accent [[data-ui-theme=minimal]_&]:text-accent-foreground [[data-ui-theme=minimal]_&]:border-primary/30 inline-flex items-center gap-1.5 shadow-sm">
+                  <Sparkles size={13} className="fill-current" /> OFFICIAL EXAM BANK
                 </span>
               </div>
 
@@ -203,9 +202,9 @@ export default function QuizPracticePage() {
                 Guidewire Jutro Developer Complete Certification Exam
               </h2>
 
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+              <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-3xl">
                 Complete, authentic 117-question certification quiz engine covering Jutro Floorplans,
-                Design Tokens, Metadata & Micro-frontends. Includes <strong>strict tab-change detection</strong>,
+                Design Tokens, Metadata &amp; Micro-frontends. Includes <strong>strict tab-change detection</strong>,
                 audio effects, question palette grid, and historical improvement delta graphs.
               </p>
 
@@ -230,7 +229,7 @@ export default function QuizPracticePage() {
 
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
                 <Link href="/practice/quiz/jutro" className="w-full sm:w-auto">
-                  <RetroButton size="lg" className="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-black border-2 border-black font-black flex items-center justify-center gap-2">
+                  <RetroButton size="lg" className="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-black border-2 border-black [[data-ui-theme=minimal]_&]:bg-primary [[data-ui-theme=minimal]_&]:hover:bg-primary/90 [[data-ui-theme=minimal]_&]:text-primary-foreground [[data-ui-theme=minimal]_&]:border-primary font-black flex items-center justify-center gap-2">
                     <Award size={18} /> Launch Jutro Certification Exam <ArrowRight size={16} />
                   </RetroButton>
                 </Link>

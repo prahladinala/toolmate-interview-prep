@@ -285,6 +285,35 @@ export function JutroQuizApp() {
     setFlaggedQuestions((prev) => ({ ...prev, [idx]: !prev[idx] }))
   }
 
+  // Keyboard ergonomics for power quiz takers (1-6 options, arrows navigate, F flags)
+  useEffect(() => {
+    if (!inQuiz || isCompleted || !currentQ) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      const target = e.target as HTMLElement | null
+      if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return
+
+      const num = parseInt(e.key, 10)
+      if (!Number.isNaN(num) && num >= 1 && num <= currentQ.options.length) {
+        e.preventDefault()
+        handleSelectOption(num - 1)
+        return
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault()
+        setCurrentIndex((prev) => Math.min(activeQuestions.length - 1, prev + 1))
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault()
+        setCurrentIndex((prev) => Math.max(0, prev - 1))
+      } else if (e.key.toLowerCase() === "f") {
+        e.preventDefault()
+        toggleFlag(currentIndex)
+      }
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  })
+
   // Format MM:SS
   const formatTime = (secs: number) => {
     const mins = Math.floor(secs / 60)
@@ -294,17 +323,17 @@ export function JutroQuizApp() {
 
   if (!mounted) {
     return (
-      <div className="container mx-auto p-8 animate-pulse text-muted-foreground font-bold">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 animate-pulse text-muted-foreground font-bold">
         Loading Jutro Developer Certification System...
       </div>
     )
   }
 
   return (
-    <div className="space-y-8">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 space-y-8">
       {/* 1. SETUP SCREEN */}
       {!inQuiz && (
-        <div className="space-y-8 max-w-4xl mx-auto">
+        <div className="space-y-8">
           {/* Header */}
           <div className="space-y-3 text-center md:text-left">
             <div className="flex flex-wrap items-center gap-2 justify-center md:justify-start">
@@ -320,7 +349,7 @@ export function JutroQuizApp() {
             </div>
             <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-tight">
               Jutro Developer <br />
-              <span className="text-primary underline decoration-8 decoration-accent underline-offset-8">
+              <span className="text-primary underline decoration-8 decoration-accent underline-offset-8 [[data-ui-theme=minimal]_&]:no-underline">
                 Certification Exam
               </span>
             </h1>
@@ -470,9 +499,9 @@ export function JutroQuizApp() {
 
       {/* 2. IN-EXAM ACTIVE SCREEN */}
       {inQuiz && !isCompleted && currentQ && (
-        <div className="space-y-6 max-w-4xl mx-auto">
+        <div className="space-y-6">
           {/* Top Control Bar */}
-          <div className="p-4 bg-card border-2 border-border rounded-xl retro-shadow-sm flex flex-wrap items-center justify-between gap-3 sticky top-20 z-30">
+          <div className="p-4 bg-card border-2 border-border rounded-xl retro-shadow-sm flex flex-wrap items-center justify-between gap-3 sticky top-[4.5rem] z-30">
             {/* Question progress and category */}
             <div className="flex items-center gap-2">
               <RetroBadge variant="secondary" className="text-xs">
@@ -613,8 +642,10 @@ export function JutroQuizApp() {
                   return (
                     <button
                       key={optIdx}
+                      type="button"
+                      aria-pressed={isSelected}
                       onClick={() => handleSelectOption(optIdx)}
-                      className={`w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3.5 ${
+                      className={`w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3.5 cursor-pointer ${
                         isSelected
                           ? "bg-accent/40 border-primary retro-shadow-sm font-bold scale-[1.005]"
                           : "bg-card border-border hover:bg-muted/60 text-foreground"
@@ -674,6 +705,11 @@ export function JutroQuizApp() {
                     </RetroButton>
                   )}
                 </div>
+              </div>
+              <div className="hidden sm:flex items-center justify-center gap-4 text-[11px] text-muted-foreground font-medium pt-1">
+                <span>Keys: <kbd className="px-1 py-0.5 rounded border border-border bg-muted font-mono">1-{currentQ.options.length}</kbd> Select</span>
+                <span><kbd className="px-1 py-0.5 rounded border border-border bg-muted font-mono">←</kbd> <kbd className="px-1 py-0.5 rounded border border-border bg-muted font-mono">→</kbd> Navigate</span>
+                <span><kbd className="px-1 py-0.5 rounded border border-border bg-muted font-mono">F</kbd> Flag</span>
               </div>
             </RetroCardContent>
           </RetroCard>
