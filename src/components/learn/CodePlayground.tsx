@@ -69,7 +69,7 @@ export function CodePlayground({ initialCode }: { initialCode: string }) {
     }
 
     return (
-      <div className="border-2 border-border rounded-xl overflow-hidden retro-shadow-sm bg-card">
+      <div className="w-full max-w-full min-w-0 border-2 border-border rounded-xl overflow-hidden retro-shadow-sm bg-card">
         <SandpackProvider
           template={template}
           theme="dark"

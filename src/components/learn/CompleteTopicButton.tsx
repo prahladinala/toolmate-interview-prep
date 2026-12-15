@@ -62,7 +62,7 @@ export function CompleteTopicButton({
           </>
         ) : (
           <>
-            Complete Topic (+10 XP) <ArrowRight className="w-5 h-5 ml-2" />
+            Complete (+10 XP) <ArrowRight className="w-5 h-5 ml-2" />
           </>
         )}
       </RetroButton>

@@ -92,7 +92,7 @@ export function SystemDesignCanvas() {
     setNodes((prev) => [...prev, newNode])
   }
 
-  const handleMouseDownNode = (e: React.MouseEvent, id: string) => {
+  const handlePointerDownNode = (e: React.PointerEvent, id: string) => {
     e.stopPropagation()
     if (activeTool === "connect") {
       if (!connectingFromId) {
@@ -122,17 +122,17 @@ export function SystemDesignCanvas() {
     }
   }
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const handlePointerMove = (e: React.PointerEvent) => {
     if (!draggingNodeId) return
     const newX = Math.max(20, Math.min(950, e.clientX - dragOffsetRef.current.x))
-    const newY = Math.max(20, Math.min(500, e.clientY - dragOffsetRef.current.y))
+    const newY = Math.max(20, Math.min(440, e.clientY - dragOffsetRef.current.y))
 
     setNodes((prev) =>
       prev.map((n) => (n.id === draggingNodeId ? { ...n, x: newX, y: newY } : n))
     )
   }
 
-  const handleMouseUp = () => {
+  const handlePointerUp = () => {
     setDraggingNodeId(null)
   }
 
@@ -286,12 +286,13 @@ export function SystemDesignCanvas() {
         </div>
       )}
 
-      {/* Main Canvas Area */}
-      <div
-        className="relative w-full h-[540px] bg-card border-4 border-black dark:border-white/20 rounded-2xl overflow-hidden retro-shadow-lg select-none cursor-crosshair"
-        onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUp}
-      >
+      {/* Main Canvas Area (Scrollable container prevents page horizontal overflow on phones) */}
+      <div className="w-full overflow-x-auto bg-card border-4 border-black dark:border-white/20 rounded-2xl retro-shadow-lg">
+        <div
+          className="relative min-w-[1060px] w-full h-[540px] overflow-hidden select-none cursor-crosshair"
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+        >
         {/* Subtle Background Grid Pattern */}
         <div
           className="absolute inset-0 opacity-15 pointer-events-none"
@@ -374,11 +375,11 @@ export function SystemDesignCanvas() {
           return (
             <div
               key={node.id}
-              onMouseDown={(e) => handleMouseDownNode(e, node.id)}
+              onPointerDown={(e) => handlePointerDownNode(e, node.id)}
               style={{
                 transform: `translate3d(${node.x}px, ${node.y}px, 0)`,
               }}
-              className={`absolute top-0 left-0 w-44 p-3 rounded-xl border-2 transition-shadow cursor-grab active:cursor-grabbing bg-card ${
+              className={`touch-none absolute top-0 left-0 w-44 p-3 rounded-xl border-2 transition-shadow cursor-grab active:cursor-grabbing bg-card ${
                 isSelected
                   ? "border-primary ring-2 ring-primary retro-shadow-sm font-black"
                   : isConnectingFrom
@@ -402,6 +403,7 @@ export function SystemDesignCanvas() {
             </div>
           )
         })}
+        </div>
       </div>
 
       {/* Component Palette Library Drawer */}

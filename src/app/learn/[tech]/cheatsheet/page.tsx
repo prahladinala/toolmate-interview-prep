@@ -1,7 +1,12 @@
-import { getTechStackMeta } from "@/lib/content"
+import { getAllTechStacks, getTechStackMeta } from "@/lib/content"
 import { notFound } from "next/navigation"
 import { CURATED_CHEATSHEETS, TechCheatSheet } from "@/data/cheatsheets"
 import { PrintableCheatSheet } from "@/components/cheatsheet/PrintableCheatSheet"
+
+export async function generateStaticParams() {
+  const stacks = await getAllTechStacks()
+  return stacks.map((stack) => ({ tech: stack.id }))
+}
 
 export default async function TechCheatSheetPage({
   params,

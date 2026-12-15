@@ -1,7 +1,16 @@
-import { CodePlayground } from "@/components/playground/CodePlayground"
+import dynamic from "next/dynamic"
 import { RetroBadge } from "@/components/retro/retro-badge"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+
+const CodePlayground = dynamic(
+  () => import("@/components/playground/CodePlayground").then((m) => m.CodePlayground),
+  {
+    loading: () => (
+      <div className="h-[520px] w-full rounded-xl border-2 border-border bg-muted/30 animate-pulse" />
+    ),
+  }
+)
 
 export default function PlaygroundPage() {
   return (

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getTechStackMeta, getTopicContent } from "@/lib/content";
+import { getAllTechStacks, getTechStackMeta, getTopicContent } from "@/lib/content";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import dynamic from "next/dynamic";
@@ -9,6 +9,17 @@ import { FlashCard } from "@/components/learn/FlashCard";
 import { CodeProblems } from "@/components/learn/CodeProblems";
 import { TopicToolbar } from "@/components/learn/TopicToolbar";
 import { HelpCircle, BookOpen, Briefcase, Lightbulb, Code2, Network, Table, Terminal, ChevronLeft, FileText } from "lucide-react";
+
+export const revalidate = 86400;
+
+export async function generateStaticParams() {
+  const stacks = await getAllTechStacks();
+  // Pre-render the entry topic of each stack at build time; remaining topics cache via ISR
+  return stacks.flatMap((stack) => {
+    const firstTopic = stack.categories?.[0]?.topics?.[0];
+    return firstTopic ? [{ tech: stack.id, topic: firstTopic.id }] : [];
+  });
+}
 
 // Dynamic imports to code-split Sandpack, Monaco, and Mermaid
 const CodePlayground = dynamic(
@@ -148,11 +159,11 @@ export default async function TopicPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 space-y-8 pb-20">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10 space-y-8 pb-20 min-w-0">
         {/* Header & Breadcrumb Navigation */}
       <header className="space-y-4">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
             <Link href="/#explore" className="text-muted-foreground hover:text-foreground transition-colors">
               All Topics
             </Link>
@@ -168,13 +179,13 @@ export default async function TopicPage({
 
           <Link
             href={`/learn/${tech}/cheatsheet`}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline shrink-0"
           >
             <FileText className="w-3.5 h-3.5" />
             <span>Quick Cheat Sheet</span>
           </Link>
         </nav>
-        <h1 className="text-4xl md:text-5xl font-black">{topicContent.title}</h1>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black break-words">{topicContent.title}</h1>
       </header>
 
       {/* AI, Bookmarks & Notes Action Toolbar */}
@@ -349,14 +360,14 @@ export default async function TopicPage({
       )}
 
       {/* Action Footer */}
-      <div className="pt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/60">
+      <div className="pt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-t border-border/60">
         {prevTopic ? (
           <Link
             href={`/learn/${tech}/${prevTopic.id}`}
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-muted-foreground hover:text-foreground transition-colors min-w-0"
           >
-            <ChevronLeft className="w-4 h-4" />
-            <span>Previous: {prevTopic.title}</span>
+            <ChevronLeft className="w-4 h-4 shrink-0" />
+            <span className="truncate">Previous: {prevTopic.title}</span>
           </Link>
         ) : (
           <span />

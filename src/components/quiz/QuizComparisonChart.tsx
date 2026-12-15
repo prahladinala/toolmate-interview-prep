@@ -180,8 +180,8 @@ export function QuizComparisonChart({ currentAttempt, allAttempts }: QuizCompari
       </div>
 
       {/* 2. Visual Progress Graph Over Time */}
-      <div className="p-5 bg-card border-2 border-border rounded-xl retro-shadow-sm space-y-3">
-        <div className="flex items-center justify-between">
+      <div className="p-4 sm:p-5 bg-card border-2 border-border rounded-xl retro-shadow-sm space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h4 className="font-black text-base flex items-center gap-2">
               <TrendingUp className="text-primary" size={18} /> Performance Trajectory Over Attempts
@@ -190,7 +190,7 @@ export function QuizComparisonChart({ currentAttempt, allAttempts }: QuizCompari
               Tracking your retention across {relevantAttempts.length} recorded exam attempts
             </p>
           </div>
-          <div className="flex items-center gap-3 text-xs font-bold">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
             <span className="flex items-center gap-1 text-muted-foreground">
               <span className="w-3 h-0.5 bg-border border-b border-dashed" /> 70% Pass Line
             </span>
@@ -201,7 +201,7 @@ export function QuizComparisonChart({ currentAttempt, allAttempts }: QuizCompari
         </div>
 
         <div className="w-full overflow-x-auto">
-          <svg viewBox={`0 0 ${svgWidth} ${svgHeight}`} className="w-full h-auto min-w-[500px]">
+          <svg viewBox={`0 0 ${svgWidth} ${svgHeight}`} className="w-full h-auto">
             {/* Background Grid Lines */}
             {[0, 25, 50, 70, 100].map((pct) => {
               const y = paddingY + innerHeight - (pct / 100) * innerHeight

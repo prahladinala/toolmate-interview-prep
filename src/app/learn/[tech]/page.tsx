@@ -1,5 +1,10 @@
-import { getTechStackMeta } from "@/lib/content";
+import { getAllTechStacks, getTechStackMeta } from "@/lib/content";
 import { notFound, redirect } from "next/navigation";
+
+export async function generateStaticParams() {
+  const stacks = await getAllTechStacks();
+  return stacks.map((stack) => ({ tech: stack.id }));
+}
 
 export default async function TechPage({ params }: { params: Promise<{ tech: string }> }) {
   const { tech } = await params;

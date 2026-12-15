@@ -42,7 +42,7 @@ export function Sidebar({ techStack }: { techStack: TechStack }) {
   return (
     <>
       {/* Mobile Hamburger */}
-      <div className="md:hidden p-4 border-b-2 border-border bg-card flex items-center justify-between sticky top-16 z-30">
+      <div className="md:hidden px-4 py-3 border-b-2 border-border bg-card flex items-center justify-between sticky top-14 z-30">
         <div>
           <span className="font-bold text-base block leading-tight">{techStack.title}</span>
           <span className="text-[11px] text-muted-foreground font-semibold">

@@ -1,8 +1,9 @@
 import Link from "next/link"
+import { InstallAppButton } from "@/components/pwa/InstallAppButton"
 
 export function Footer() {
   return (
-    <footer className="no-print border-t border-border bg-card/60 mt-auto">
+    <footer className="no-print hidden md:block border-t border-border bg-card/60 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-3 md:col-span-2">
@@ -12,6 +13,7 @@ export function Footer() {
             <p className="text-xs sm:text-sm text-muted-foreground max-w-md leading-relaxed">
               Interactive interview preparation, spaced repetition (SM-2), proctored certification exams, live coding sandbox, and on-device AI evaluation — 100% private in your browser.
             </p>
+            <InstallAppButton />
           </div>
 
           <div className="space-y-2.5 text-xs sm:text-sm">

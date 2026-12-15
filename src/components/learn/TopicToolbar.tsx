@@ -1,11 +1,22 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
+import dynamic from "next/dynamic"
 import { TopicContent } from "@/types/content"
 import { useUserStore, MasteryLevel } from "@/store/useUserStore"
-import { AiExplanationModal } from "./AiExplanationModal"
-import { AiAnswerEvaluatorModal } from "./AiAnswerEvaluatorModal"
-import { TopicNotesDialog } from "./TopicNotesDialog"
+
+const AiExplanationModal = dynamic(
+  () => import("./AiExplanationModal").then((m) => m.AiExplanationModal),
+  { ssr: false }
+)
+const AiAnswerEvaluatorModal = dynamic(
+  () => import("./AiAnswerEvaluatorModal").then((m) => m.AiAnswerEvaluatorModal),
+  { ssr: false }
+)
+const TopicNotesDialog = dynamic(
+  () => import("./TopicNotesDialog").then((m) => m.TopicNotesDialog),
+  { ssr: false }
+)
 import {
   Bookmark,
   BookmarkCheck,
@@ -77,20 +88,22 @@ export function TopicToolbar({
         <div className="flex flex-wrap items-center gap-2">
           {/* AI Explanations */}
           <button
+            type="button"
             onClick={() => setAiExplainOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-primary-foreground border-2 border-border rounded-lg text-xs font-black hover:opacity-90 retro-shadow-sm transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-primary-foreground border-2 border-border rounded-lg text-xs font-black hover:opacity-90 retro-shadow-sm transition-all whitespace-nowrap cursor-pointer"
           >
             <Sparkles size={14} />
-            <span>Explain with AI</span>
+            <span>AI Explain</span>
           </button>
 
           {/* AI Coach */}
           <button
+            type="button"
             onClick={() => setAiEvalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-accent text-accent-foreground border-2 border-border rounded-lg text-xs font-black hover:opacity-90 retro-shadow-sm transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-accent text-accent-foreground border-2 border-border rounded-lg text-xs font-black hover:opacity-90 retro-shadow-sm transition-all whitespace-nowrap cursor-pointer"
           >
             <BrainCircuit size={14} />
-            <span>Interview Coach</span>
+            <span>AI Coach</span>
           </button>
 
           {/* Notes */}
@@ -134,11 +147,12 @@ export function TopicToolbar({
         </div>
 
         {/* Right Status & Spaced Repetition */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Spaced Repetition Button */}
           <button
+            type="button"
             onClick={handleScheduleReview}
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg border-2 text-xs font-bold transition-all ${
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg border-2 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
               inReviewQueue || reviewScheduled
                 ? "bg-green-100 text-green-900 border-green-500 font-black"
                 : "bg-muted text-muted-foreground border-border hover:bg-muted/80"
@@ -146,7 +160,7 @@ export function TopicToolbar({
             title="Add to Spaced Repetition (SM-2) review schedule"
           >
             <Clock size={13} />
-            <span>{reviewScheduled ? "Scheduled!" : inReviewQueue ? "In Review Queue" : "Add to Review"}</span>
+            <span>{reviewScheduled ? "Scheduled!" : inReviewQueue ? "In Queue" : "Review Later"}</span>
           </button>
 
           {/* Mastery selector */}
@@ -164,23 +178,29 @@ export function TopicToolbar({
       </div>
 
       {/* Modals */}
-      <AiExplanationModal
-        topic={topic}
-        isOpen={aiExplainOpen}
-        onClose={() => setAiExplainOpen(false)}
-      />
-      <AiAnswerEvaluatorModal
-        topic={topic}
-        isOpen={aiEvalOpen}
-        onClose={() => setAiEvalOpen(false)}
-      />
-      <TopicNotesDialog
-        topicId={topic.id}
-        techId={techId}
-        topicTitle={topic.title}
-        isOpen={notesOpen}
-        onClose={() => setNotesOpen(false)}
-      />
+      {aiExplainOpen && (
+        <AiExplanationModal
+          topic={topic}
+          isOpen={aiExplainOpen}
+          onClose={() => setAiExplainOpen(false)}
+        />
+      )}
+      {aiEvalOpen && (
+        <AiAnswerEvaluatorModal
+          topic={topic}
+          isOpen={aiEvalOpen}
+          onClose={() => setAiEvalOpen(false)}
+        />
+      )}
+      {notesOpen && (
+        <TopicNotesDialog
+          topicId={topic.id}
+          techId={techId}
+          topicTitle={topic.title}
+          isOpen={notesOpen}
+          onClose={() => setNotesOpen(false)}
+        />
+      )}
     </>
   )
 }

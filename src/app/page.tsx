@@ -5,61 +5,153 @@ import { RetroCard, RetroCardContent, RetroCardHeader, RetroCardTitle } from "@/
 import { RetroBadge } from "@/components/retro/retro-badge";
 import { HomeDashboardStrip } from "@/components/home/HomeDashboardStrip";
 import { TechStackExplorer } from "@/components/home/TechStackExplorer";
-import { CheckCircle2, Sparkles, Award, Code2, BrainCircuit } from "lucide-react";
+import {
+  CheckCircle2,
+  Sparkles,
+  Award,
+  Code2,
+  BrainCircuit,
+  FileText,
+  Clock,
+  Network,
+} from "lucide-react";
 
 export default async function Home() {
   const techStacks = await getAllTechStacks();
 
   return (
-    <div className="flex flex-col flex-1">
-      <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
-          <div className="minimal-only absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[520px] bg-[#a855f7]/10 rounded-full blur-[120px] pointer-events-none" />
-          <div className="relative z-10 grid gap-10 lg:grid-cols-12 lg:gap-12 items-center">
-            <div className="lg:col-span-7 flex flex-col justify-center space-y-7 text-center lg:text-left">
-              <div className="space-y-4">
+    <div className="flex flex-col flex-1 min-w-0 overflow-x-clip">
+      <main className="flex-1 min-w-0">
+        {/* Hero Section (Mobile App Quick-Launch Feel on <768px, Crisp SaaS Layout on Desktop) */}
+        <section className="relative overflow-hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 md:py-18">
+          <div className="minimal-only absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] md:w-[780px] h-[380px] md:h-[520px] bg-[#a855f7]/10 rounded-full blur-[120px] pointer-events-none" />
+          <div className="relative z-10 grid gap-6 md:gap-10 lg:grid-cols-12 lg:gap-12 items-center">
+            <div className="lg:col-span-7 min-w-0 flex flex-col justify-center space-y-5 md:space-y-7 text-center lg:text-left">
+              <div className="space-y-3 md:space-y-4">
                 <RetroBadge
                   variant="accent"
-                  className="text-xs sm:text-sm px-3.5 py-1.5 retro-tilt rotate-[-2deg] inline-flex items-center gap-2 [[data-ui-theme=minimal]_&]:bg-card [[data-ui-theme=minimal]_&]:text-foreground [[data-ui-theme=minimal]_&]:border-border"
+                  className="text-xs sm:text-sm px-3.5 py-1 retro-tilt rotate-[-2deg] inline-flex items-center gap-2 [[data-ui-theme=minimal]_&]:bg-card [[data-ui-theme=minimal]_&]:text-foreground [[data-ui-theme=minimal]_&]:border-border"
                 >
                   <span className="minimal-only w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
                   <span className="retro-only">🚀 Launch your career</span>
                   <span className="minimal-only">100% Free • Local Privacy • Zero Login</span>
                 </RetroBadge>
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.08]">
+                <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.1]">
                   Master Technical{" "}
                   <span className="text-primary underline decoration-8 decoration-accent underline-offset-8 [[data-ui-theme=minimal]_&]:no-underline">
                     Interviews
-                  </span>{" "}
-                  <span className="minimal-only block text-foreground/90 font-semibold text-2xl sm:text-3xl md:text-4xl mt-2 tracking-tight">
+                  </span>
+                  <span className="minimal-only hidden sm:block text-foreground/90 font-semibold text-2xl md:text-3xl lg:text-4xl mt-2 tracking-tight">
                     with structured depth &amp; live practice.
                   </span>
                 </h1>
-                <p className="max-w-[580px] text-base md:text-lg font-medium text-muted-foreground mx-auto lg:mx-0 [[data-ui-theme=minimal]_&]:font-normal leading-relaxed">
-                  Learn JavaScript, TypeScript, React, Next.js, and System Design with interactive coding sandboxes, spaced repetition, and proctored certification exams.
+                <p className="max-w-[580px] text-sm sm:text-base md:text-lg font-medium text-muted-foreground mx-auto lg:mx-0 [[data-ui-theme=minimal]_&]:font-normal leading-relaxed">
+                  JavaScript, TypeScript, React, Next.js &amp; System Design with live code sandboxes, SM-2 spaced repetition, and proctored certification exams.
                 </p>
               </div>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-                <Link href="#explore">
-                  <RetroButton size="lg" className="w-full sm:w-auto px-7">
-                    Explore 1,600+ Topics
+              <div className="flex flex-row gap-2.5 sm:gap-3 justify-center lg:justify-start">
+                <Link href="#explore" className="flex-1 sm:flex-initial">
+                  <RetroButton size="lg" className="w-full sm:w-auto px-5 sm:px-7">
+                    Explore Topics
                   </RetroButton>
                 </Link>
-                <Link href="/practice/quiz">
+                <Link href="/practice/quiz" className="flex-1 sm:flex-initial">
                   <RetroButton
                     variant="secondary"
                     size="lg"
-                    className="w-full sm:w-auto px-7 [[data-ui-theme=minimal]_&]:bg-transparent"
+                    className="w-full sm:w-auto px-5 sm:px-7 [[data-ui-theme=minimal]_&]:bg-transparent"
                   >
-                    Take Certification Quiz
+                    Take a Quiz
                   </RetroButton>
                 </Link>
               </div>
             </div>
 
-            {/* Hero Visual Card (Adapts cleanly between Minimal SaaS preview & Retro classic card) */}
-            <div className="lg:col-span-5 mx-auto w-full max-w-[440px]">
+            {/* Mobile App Quick-Access Tile Grid (Shown ONLY on <768px for genuine app feel) */}
+            <div className="md:hidden grid grid-cols-2 gap-2.5">
+              <Link
+                href="/practice/quiz"
+                className="p-3.5 rounded-2xl border border-border bg-card active:scale-[0.98] transition-all flex items-center gap-3 shadow-xs"
+              >
+                <div className="p-2 rounded-xl bg-accent text-primary shrink-0">
+                  <Award className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-foreground truncate">Cert Quizzes</div>
+                  <div className="text-[10px] text-muted-foreground truncate">Jutro, AWS, Meta</div>
+                </div>
+              </Link>
+
+              <a
+                href="https://resume.toolmate.co.in"
+                target="_blank"
+                rel="noreferrer"
+                className="p-3.5 rounded-2xl border border-primary/30 bg-accent/40 active:scale-[0.98] transition-all flex items-center gap-3 shadow-xs"
+              >
+                <div className="p-2 rounded-xl bg-primary text-primary-foreground shrink-0">
+                  <FileText className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-foreground truncate">Resume Builder</div>
+                  <div className="text-[10px] text-muted-foreground truncate">Free ATS Maker</div>
+                </div>
+              </a>
+
+              <Link
+                href="/practice/playground"
+                className="p-3.5 rounded-2xl border border-border bg-card active:scale-[0.98] transition-all flex items-center gap-3 shadow-xs"
+              >
+                <div className="p-2 rounded-xl bg-accent text-primary shrink-0">
+                  <Code2 className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-foreground truncate">Code Runner</div>
+                  <div className="text-[10px] text-muted-foreground truncate">JS/TS Sandbox</div>
+                </div>
+              </Link>
+
+              <Link
+                href="/practice/review"
+                className="p-3.5 rounded-2xl border border-border bg-card active:scale-[0.98] transition-all flex items-center gap-3 shadow-xs"
+              >
+                <div className="p-2 rounded-xl bg-accent text-primary shrink-0">
+                  <Clock className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-foreground truncate">Spaced Review</div>
+                  <div className="text-[10px] text-muted-foreground truncate">SM-2 Flashcards</div>
+                </div>
+              </Link>
+
+              <Link
+                href="/practice/mock"
+                className="p-3.5 rounded-2xl border border-border bg-card active:scale-[0.98] transition-all flex items-center gap-3 shadow-xs"
+              >
+                <div className="p-2 rounded-xl bg-accent text-primary shrink-0">
+                  <BrainCircuit className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-foreground truncate">Mock Room</div>
+                  <div className="text-[10px] text-muted-foreground truncate">15-Min AI Screen</div>
+                </div>
+              </Link>
+
+              <Link
+                href="/practice/whiteboard"
+                className="p-3.5 rounded-2xl border border-border bg-card active:scale-[0.98] transition-all flex items-center gap-3 shadow-xs"
+              >
+                <div className="p-2 rounded-xl bg-accent text-primary shrink-0">
+                  <Network className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-foreground truncate">Whiteboard</div>
+                  <div className="text-[10px] text-muted-foreground truncate">System Design</div>
+                </div>
+              </Link>
+            </div>
+
+            {/* Desktop/Tablet Hero Visual Card */}
+            <div className="hidden md:block lg:col-span-5 min-w-0 mx-auto w-full max-w-[440px]">
               {/* Retro Classic Visual */}
               <div className="retro-only w-full aspect-square relative">
                 <div className="absolute inset-0 bg-secondary border-4 border-border retro-shadow rounded-2xl rotate-3" />
@@ -145,18 +237,18 @@ export default async function Home() {
         </section>
 
         {/* Statistics Section */}
-        <section className="border-y-4 border-border bg-accent py-10 [[data-ui-theme=minimal]_&]:bg-muted/50">
+        <section className="border-y-4 border-border bg-accent py-6 sm:py-8 md:py-10 [[data-ui-theme=minimal]_&]:bg-muted/50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8 text-center">
               {[
                 { label: "Curated Topics", value: "1,600+" },
                 { label: "Tech Stacks", value: "17" },
                 { label: "On-Device AI", value: "Gemini" },
                 { label: "Spaced Retention", value: "SM-2" },
               ].map((stat, i) => (
-                <div key={i} className="flex flex-col space-y-1">
-                  <span className="text-3xl md:text-4xl font-black text-foreground">{stat.value}</span>
-                  <span className="font-semibold text-sm md:text-base text-muted-foreground">{stat.label}</span>
+                <div key={i} className="flex flex-col space-y-0.5 sm:space-y-1">
+                  <span className="text-2xl sm:text-3xl md:text-4xl font-black text-foreground">{stat.value}</span>
+                  <span className="font-semibold text-xs sm:text-sm md:text-base text-muted-foreground">{stat.label}</span>
                 </div>
               ))}
             </div>
@@ -166,8 +258,8 @@ export default async function Home() {
         {/* Returning User Resume Strip */}
         <HomeDashboardStrip />
 
-        {/* Practice Modes Showcase */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-6">
+        {/* Practice Modes Showcase (Desktop & Tablet — mobile already has Quick-Access App Grid above) */}
+        <section className="hidden md:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <h2 className="text-2xl md:text-3xl font-black tracking-tight">Focused Practice Modes</h2>
@@ -261,11 +353,11 @@ export default async function Home() {
 
         {/* Tech Stack Grid */}
         <section id="explore" className="border-t border-border/60 bg-muted/20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-8">
-            <div className="space-y-2 text-center md:text-left">
-              <h2 className="text-3xl md:text-4xl font-black tracking-tight">Choose Your Path</h2>
-              <p className="text-base md:text-lg text-muted-foreground">
-                Structured curriculums from core language mechanics to senior system architecture.
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-16 space-y-6 md:space-y-8">
+            <div className="space-y-1.5 text-left">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight">Choose Your Path</h2>
+              <p className="text-sm sm:text-base md:text-lg text-muted-foreground">
+                Structured curriculums from core mechanics to senior architecture.
               </p>
             </div>
 

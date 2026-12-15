@@ -235,8 +235,8 @@ export function CodePlayground({ initialPresetId }: { initialPresetId?: string }
         </div>
 
         {/* Preset Selector */}
-        <div className="flex items-center gap-2">
-          <label className="text-xs font-black uppercase text-muted-foreground whitespace-nowrap">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 min-w-0 w-full md:w-auto">
+          <label className="text-xs font-black uppercase text-muted-foreground shrink-0">
             Select Problem:
           </label>
           <select
@@ -245,7 +245,7 @@ export function CodePlayground({ initialPresetId }: { initialPresetId?: string }
               const found = PLAYGROUND_PRESETS.find((p) => p.id === e.target.value)
               if (found) setSelectedChallenge(found)
             }}
-            className="p-2 bg-background border-2 border-border rounded-lg font-bold text-sm outline-none cursor-pointer"
+            className="w-full sm:w-auto max-w-full min-w-0 p-2 bg-background border-2 border-border rounded-lg font-bold text-sm outline-none cursor-pointer"
           >
             {PLAYGROUND_PRESETS.map((p) => (
               <option key={p.id} value={p.id}>
@@ -351,7 +351,7 @@ export function CodePlayground({ initialPresetId }: { initialPresetId?: string }
                 variant="secondary"
                 className="flex items-center gap-2 font-black"
               >
-                <CheckCircle2 size={16} /> Run Test Suite
+                <CheckCircle2 size={16} /> Run Tests
               </RetroButton>
             </div>
 

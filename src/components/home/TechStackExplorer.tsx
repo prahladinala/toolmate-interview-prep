@@ -96,7 +96,7 @@ export function TechStackExplorer({ techStacks }: { techStacks: TechStack[] }) {
         <div
           role="tablist"
           aria-label="Filter learning tracks"
-          className="flex flex-wrap items-center gap-2"
+          className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none max-w-full"
         >
           {tabs.map((tab) => {
             const active = group === tab.id
@@ -107,7 +107,7 @@ export function TechStackExplorer({ techStacks }: { techStacks: TechStack[] }) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setGroup(tab.id)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
+                className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? "bg-primary text-primary-foreground border-primary shadow-sm"
                     : "bg-card text-muted-foreground border-border hover:bg-muted hover:text-foreground"

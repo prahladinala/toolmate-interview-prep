@@ -2,10 +2,20 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react"
 import Link from "next/link"
+import dynamic from "next/dynamic"
 import { useUserStore, QuizAttempt } from "@/store/useUserStore"
 import { jutroQuestions, jutroCategories, JutroQuestion } from "@/data/jutroQuizData"
-import { QuizComparisonChart } from "@/components/quiz/QuizComparisonChart"
 import { quizAudio } from "@/lib/quizAudio"
+
+const QuizComparisonChart = dynamic(
+  () => import("@/components/quiz/QuizComparisonChart").then((m) => m.QuizComparisonChart),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-64 w-full rounded-xl border-2 border-border/50 bg-muted/30 animate-pulse" />
+    ),
+  }
+)
 import { RetroCard, RetroCardHeader, RetroCardTitle, RetroCardContent } from "@/components/retro/retro-card"
 import { RetroButton } from "@/components/retro/retro-button"
 import { RetroBadge } from "@/components/retro/retro-badge"
@@ -486,10 +496,10 @@ export function JutroQuizApp() {
               <div className="pt-2">
                 <RetroButton
                   size="lg"
-                  className="w-full text-lg flex items-center justify-center gap-2 py-4"
+                  className="w-full text-base sm:text-lg flex items-center justify-center gap-2 py-3.5"
                   onClick={startQuiz}
                 >
-                  <Sparkles size={20} /> Begin Jutro Certification Exam
+                  <Sparkles size={18} /> Begin Exam
                 </RetroButton>
               </div>
             </RetroCardContent>
@@ -501,10 +511,10 @@ export function JutroQuizApp() {
       {inQuiz && !isCompleted && currentQ && (
         <div className="space-y-6">
           {/* Top Control Bar */}
-          <div className="p-4 bg-card border-2 border-border rounded-xl retro-shadow-sm flex flex-wrap items-center justify-between gap-3 sticky top-[4.5rem] z-30">
+          <div className="p-3.5 sm:p-4 bg-card border-2 border-border rounded-xl retro-shadow-sm flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 sticky top-14 md:top-[4.5rem] z-30">
             {/* Question progress and category */}
-            <div className="flex items-center gap-2">
-              <RetroBadge variant="secondary" className="text-xs">
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
+              <RetroBadge variant="secondary" className="text-xs max-w-full truncate">
                 {currentQ.category}
               </RetroBadge>
               <span className="font-black text-sm text-foreground">
@@ -513,7 +523,7 @@ export function JutroQuizApp() {
             </div>
 
             {/* Timer and Controls */}
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               {/* Flag button */}
               <button
                 onClick={() => toggleFlag(currentIndex)}
@@ -645,7 +655,7 @@ export function JutroQuizApp() {
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => handleSelectOption(optIdx)}
-                      className={`w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3.5 cursor-pointer ${
+                      className={`w-full text-left p-3.5 sm:p-4 min-h-[52px] rounded-xl border-2 transition-all active:scale-[0.99] flex items-start gap-3 sm:gap-3.5 cursor-pointer ${
                         isSelected
                           ? "bg-accent/40 border-primary retro-shadow-sm font-bold scale-[1.005]"
                           : "bg-card border-border hover:bg-muted/60 text-foreground"
@@ -666,7 +676,7 @@ export function JutroQuizApp() {
                           </span>
                         )}
                       </div>
-                      <span className="text-sm md:text-base font-medium leading-relaxed">
+                      <span className="text-sm md:text-base font-medium leading-relaxed min-w-0 break-words">
                         {opt}
                       </span>
                     </button>
@@ -772,7 +782,7 @@ export function JutroQuizApp() {
               </RetroButton>
               <Link href="/dashboard">
                 <RetroButton variant="secondary" className="w-full sm:w-auto">
-                  View in Dashboard
+                  Dashboard
                 </RetroButton>
               </Link>
             </div>
@@ -792,7 +802,7 @@ export function JutroQuizApp() {
               </h3>
 
               {/* Review Filter Pills */}
-              <div className="flex items-center gap-1.5 bg-muted p-1 rounded-xl border border-border text-xs font-bold">
+              <div className="flex flex-wrap items-center gap-1.5 bg-muted p-1 rounded-xl border border-border text-xs font-bold">
                 <button
                   onClick={() => setReviewFilter("all")}
                   className={`px-3 py-1 rounded-lg transition-colors ${
@@ -885,12 +895,12 @@ export function JutroQuizApp() {
                             return (
                               <div
                                 key={optIdx}
-                                className={`p-2.5 rounded-lg border flex items-center justify-between ${style}`}
+                                className={`p-2.5 rounded-lg border flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 min-w-0 ${style}`}
                               >
-                                <span>{opt}</span>
-                                {isCorrectOpt && <span className="font-black text-green-800">✓ Correct Answer</span>}
+                                <span className="min-w-0 break-words">{opt}</span>
+                                {isCorrectOpt && <span className="font-black text-green-800 shrink-0">✓ Correct Answer</span>}
                                 {!isCorrectOpt && isSelectedOpt && (
-                                  <span className="font-black text-red-800">✗ Your Choice</span>
+                                  <span className="font-black text-red-800 shrink-0">✗ Your Choice</span>
                                 )}
                               </div>
                             )

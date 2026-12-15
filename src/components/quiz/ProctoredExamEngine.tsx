@@ -2,10 +2,20 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react"
 import Link from "next/link"
+import dynamic from "next/dynamic"
 import { useUserStore, QuizAttempt } from "@/store/useUserStore"
 import { JutroQuestion } from "@/data/jutroQuizData"
-import { QuizComparisonChart } from "@/components/quiz/QuizComparisonChart"
 import { quizAudio } from "@/lib/quizAudio"
+
+const QuizComparisonChart = dynamic(
+  () => import("@/components/quiz/QuizComparisonChart").then((m) => m.QuizComparisonChart),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-64 w-full rounded-xl border-2 border-border/50 bg-muted/30 animate-pulse" />
+    ),
+  }
+)
 import { RetroCard, RetroCardHeader, RetroCardTitle, RetroCardContent } from "@/components/retro/retro-card"
 import { RetroButton } from "@/components/retro/retro-button"
 import { RetroBadge } from "@/components/retro/retro-badge"
@@ -339,7 +349,7 @@ export function ProctoredExamEngine({
             </div>
             <Link href="/practice/quiz">
               <RetroButton variant="secondary" size="sm" className="flex items-center gap-1">
-                <Layers size={14} /> Back to Quiz Hub
+                <Layers size={14} /> Quiz Hub
               </RetroButton>
             </Link>
           </div>
@@ -422,7 +432,7 @@ export function ProctoredExamEngine({
               {/* Start Button */}
               <div className="pt-2">
                 <RetroButton size="lg" className="w-full text-base font-black" onClick={startQuiz}>
-                  Begin Examination
+                  Begin Exam
                 </RetroButton>
               </div>
             </RetroCardContent>
@@ -592,7 +602,7 @@ export function ProctoredExamEngine({
                 <RotateCcw size={16} /> Retake Exam
               </RetroButton>
               <Link href="/practice/quiz">
-                <RetroButton variant="secondary">Back to Quiz Hub</RetroButton>
+                <RetroButton variant="secondary">Quiz Hub</RetroButton>
               </Link>
             </div>
           </RetroCard>

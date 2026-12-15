@@ -1,7 +1,16 @@
-import { SystemDesignCanvas } from "@/components/whiteboard/SystemDesignCanvas"
+import dynamic from "next/dynamic"
 import { RetroBadge } from "@/components/retro/retro-badge"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+
+const SystemDesignCanvas = dynamic(
+  () => import("@/components/whiteboard/SystemDesignCanvas").then((m) => m.SystemDesignCanvas),
+  {
+    loading: () => (
+      <div className="h-[560px] w-full rounded-xl border-2 border-border bg-muted/30 animate-pulse" />
+    ),
+  }
+)
 
 export default function WhiteboardPage() {
   return (
